@@ -20,7 +20,7 @@ public class Attacks : MonoBehaviour
 
     [Header("Special Combos")]
     [SerializeField] private List<SpecialCombo> specialCombos;
-    private List<AttackType> attackHistory = new();
+    private readonly List<AttackType> attackHistory = new();
 
     private void Start()
     {
@@ -75,12 +75,12 @@ public class Attacks : MonoBehaviour
     }
     private void ExecuteAttack(AttackType attack)
     {
-        isAttacking = true; 
-        character.SetAttack(true);
-
         // chain attacks
+        //isAttacking = true; 
+        //character.SetAttack(true);
         canChainAttack = false;
 
+        Debug.Log($"Executing {attack} attack");
         // todo: play attack animation based on the attack type
 
 
@@ -112,6 +112,9 @@ public class Attacks : MonoBehaviour
 
                 // todo: combo attack here
                 //anim.SetTrigger(combo.animationTrigger);
+
+                // clear attack history after a successful combo
+                attackHistory.Clear();
                 break;
             }
         }
@@ -131,6 +134,5 @@ public enum AttackType
 {
     None,
     Soft,
-    Medium,
     Hard
 }
