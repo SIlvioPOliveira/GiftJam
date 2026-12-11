@@ -2,19 +2,12 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    private Character character;
     public int hp;
-    private bool SetupRan = false;
-    public void Setup(int health)
+    private void Start()
     {
-        hp = health;
-        SetupRan = true;
+        character = GetComponent<Character>();
     }
-
-    private void Update()
-    {
-        if (!SetupRan) return;
-    }
-
     public void ChangeHealth(int amount)
     {
         hp += amount;
