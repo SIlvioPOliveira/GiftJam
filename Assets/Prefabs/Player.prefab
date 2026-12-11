@@ -202,3 +202,6 @@ MonoBehaviour:
   - comboName: Jabber
     attackSequence: 010000000100000001000000
     animationTrigger: jabber
+  - comboName: heavy
+    attackSequence: 010000000200000002000000
+    animationTrigger: heavy
