@@ -8,6 +8,10 @@ public class Character : MonoBehaviour
 
     public void SetMove(bool value) => Move = value;
     public bool CanMove() { return Move; }
-    public void SetAttack(bool value) => Attacking = value;
+    public void SetAttack(bool value)
+    {
+        Attacking = value;
+        SetMove(!value);
+    }
     public bool IsAttacking() { return Attacking; }
 }
