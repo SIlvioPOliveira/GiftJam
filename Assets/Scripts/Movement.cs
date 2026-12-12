@@ -23,9 +23,12 @@ public class Movement : MonoBehaviour
 
         if (character.CanMove())
         {
-            //move horizontal and vertical using different speeds
+            // move horizontal and vertical using different speeds
             controller.Move(XSpeed * Time.deltaTime * new Vector3(moveX, 0f, 0f));
             controller.Move(YSpeed * Time.deltaTime * new Vector3(0f, moveY, 0f));
+
+            // face direction
+            character.Face(moveX);
         }
     }
 

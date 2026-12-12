@@ -1,17 +1,48 @@
+using System;
 using UnityEngine;
+public enum CharacterState { Free, Attacking, HitStun, Dead }
 
 public class Character : MonoBehaviour
 {
     // character general manager
-    public bool Move = true;
-    public bool Attacking = true;
+    public CharacterState State { get; private set; } = CharacterState.Free;
+    public int Facing { get; private set; } = 1;
+    public event Action Interrupted;
 
-    public void SetMove(bool value) => Move = value;
-    public bool CanMove() { return Move; }
-    public void SetAttack(bool value)
+    private SpriteRenderer sprite;
+    private float stunTimer;
+
+    private void Awake() => GetComponent<SpriteRenderer>();
+
+    private void Update()
     {
-        Attacking = value;
-        SetMove(!value);
+        // hitstun
+        if (State != CharacterState.HitStun) return;
+        stunTimer -= Time.deltaTime;
+        if (stunTimer <= 0) State = CharacterState.Free;
     }
-    public bool IsAttacking() { return Attacking; }
+    public bool CanMove() => State == CharacterState.Free;
+    public bool CanAttack() => State == CharacterState.Free;
+    public void Face(float x)
+    {
+        if (x == 0f) return;
+        Facing = x > 0f ? 1 : -1;
+        sprite.flipX = Facing < 0; //default facing right, flip if facing left
+    }
+    public void StartAttack() => State = CharacterState.Attacking;
+    public void EndAttack()
+    {
+        if (State == CharacterState.Attacking) State = CharacterState.Free;
+    }
+    public void Stun(float duration)
+    {
+        Interrupted?.Invoke();
+        State = CharacterState.HitStun;
+        stunTimer = duration;
+    }
+    public void Kill()
+    {
+        Interrupted?.Invoke();
+        State = CharacterState.Dead;
+    }
 }

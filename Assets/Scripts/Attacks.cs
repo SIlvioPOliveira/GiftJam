@@ -1,26 +1,46 @@
+using JetBrains.Annotations;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public enum AttackType { None, Soft, Hard }
+[System.Serializable]
+public class AttackData
+{
+    public string animationTrigger;
+    public int damage = 1;
+    public float startup = 0.1f;
+    public float active = 0.1f;
+    public float recovery = 0.2f;
+    public float hitStun = 0.35f;
+    public float reach = 1f;
+    public float depthTolerance = 0.3f;
+}
+[System.Serializable]
+public class SpecialCombo
+{
+    public string comboName;
+    public AttackType[] attackSequence;
+    public AttackData attack;
+}
 public class Attacks : MonoBehaviour
 {
     private Character character;
     private Animator anim;
+    private InputAction softAttackAction, hardAttackAction;
+    private AttackType buffered = AttackType.None;
+    private float bufferTimer, comboTimer;
+    private Coroutine attackCoroutine;
+    private readonly List<AttackType> attackHistory = new();
 
     [Header("Input")]
-    private InputAction softAttackAction;
-    private InputAction hardAttackAction;
     [SerializeField] private float inputBufferDuration = 0.3f;
-
-    private AttackType bufferedAttack = AttackType.None;
-    private float bufferTimer;
-
-    private bool isAttacking;
-    private bool canChainAttack;
-
-    [Header("Special Combos")]
+    [SerializeField] private float ComboResetTime = 0.6f;
+    [SerializeField] private LayerMask targetLayers;
+    [SerializeField] private AttackData softAttack;
+    [SerializeField] private AttackData hardAttack;
     [SerializeField] private List<SpecialCombo> specialCombos;
-    private readonly List<AttackType> attackHistory = new();
 
     private void Start()
     {
@@ -29,110 +49,105 @@ public class Attacks : MonoBehaviour
         softAttackAction = InputSystem.actions.FindAction("SoftAttack");
         hardAttackAction = InputSystem.actions.FindAction("HardAttack");
     }
+    private void OnEnable() => character.Interrupted += Cancel;
+    private void OnDisable() => character.Interrupted -= Cancel;
     private void Update()
     {
-        // input registry + buffer for attacks
-        RegisterInput();
-        UpdateBuffer();
+        if (softAttackAction.triggered) Buffer(AttackType.Soft);
+        if (hardAttackAction.triggered) Buffer(AttackType.Hard);
 
-
-        // trigger attack if there's one buffered and the player is able to attack
-        if (bufferedAttack != AttackType.None)
+        // tick down timer to make a valid combo
+        if (attackCoroutine == null && comboTimer > 0f)
         {
-            TryAttack();
+            comboTimer -= Time.deltaTime;
+            if (comboTimer <= 0f) attackHistory.Clear();
         }
-    }
-    private void RegisterInput()
-    {
-        if (softAttackAction.triggered)
+
+        // return if no attack is buffered
+        if (buffered == AttackType.None) return;
+
+        // execute buffered attack and then set it back to none once player can attack again
+        if (character.CanAttack())
         {
-            bufferedAttack = AttackType.Soft;
-            bufferTimer = inputBufferDuration;
+            Execute(buffered);
+            buffered = AttackType.None;
         }
-        if (hardAttackAction.triggered)
-        {
-            bufferedAttack = AttackType.Hard;
-            bufferTimer = inputBufferDuration;
-        }
+        else if ((bufferTimer -= Time.deltaTime) <= 0f) buffered = AttackType.None;
     }
-    private void UpdateBuffer()
+
+    private void Buffer(AttackType type)
     {
-        if (bufferedAttack == AttackType.None) return;
-
-        bufferTimer -= Time.deltaTime;
-
-        if (bufferTimer <= 0) bufferedAttack = AttackType.None;
+        buffered = type;
+        bufferTimer = inputBufferDuration;
     }
-    private void TryAttack()
+    private void Execute(AttackType type)
     {
-        // check if player can attack (not already attacking and not in a combo window)
-        if (isAttacking && !canChainAttack) return;
-
-        AttackType attack = bufferedAttack;
-        bufferedAttack = AttackType.None;
-
-        ExecuteAttack(attack);
+        // checks for combos and executes the appropriate attack data
+        attackHistory.Add(type);
+        AttackData data = FindCombo() ?? (type == AttackType.Soft ? softAttack : hardAttack);
+        character.StartAttack();
+        attackCoroutine = StartCoroutine(Perform(data));
     }
-    private void ExecuteAttack(AttackType attack)
-    {
-        // chain attacks
-        //isAttacking = true; 
-        //character.SetAttack(true);
-        canChainAttack = false;
 
-        Debug.Log($"Executing {attack} attack");
-        // todo: play attack animation based on the attack type
-
-
-        // check for combos
-        attackHistory.Add(attack);
-        CheckSpecialCombo();
-    }
-    private void CheckSpecialCombo()
+    private AttackData FindCombo()
     {
         foreach (SpecialCombo combo in specialCombos)
         {
-            if (attackHistory.Count < combo.attackSequence.Length) continue;
+            int start = attackHistory.Count - combo.attackSequence.Length;
+            if (start < 0) continue;
 
             bool match = true;
-            int startIndex = attackHistory.Count - combo.attackSequence.Length;
+            for (int i = 0; i < combo.attackSequence.Length && match; i++)
+                match = attackHistory[start + i] == combo.attackSequence[i];
 
-            for (int i = 0; i < combo.attackSequence.Length; i++)
-            {
-                if (attackHistory[startIndex + i] != combo.attackSequence[i])
-                {
-                    match = false;
-                    break;
-                }
-            }
+            if (!match) continue;
+            attackHistory.Clear();
+            return combo.attack;
+        }
+        return null;
+    }
 
-            if (match)
-            {
-                Debug.Log($"Special Combo Activated: {combo.comboName}");
+    private IEnumerator Perfomer(AttackData data)
+    {
+        // play animation
+        if (anim && !string.IsNullOrEmpty(data.animationTrigger))
+            anim.SetTrigger(data.animationTrigger);
 
-                // todo: combo attack here
-                //anim.SetTrigger(combo.animationTrigger);
+        yield return new WaitForSeconds(data.startup);
 
-                // clear attack history after a successful combo
-                attackHistory.Clear();
-                break;
-            }
+        var alreadyHit = new HashSet<Health>();
+        for (float t = 0f; t < data.active; t += Time.deltaTime)
+        {
+            CheckHits(data, alreadyHit);
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(data.recovery);
+
+        attackCoroutine = null;
+        comboTimer = ComboResetTime;
+        character.EndAttack();
+    }
+    private void CheckHits(AttackData data, HashSet<Health> alreadyHit)
+    {
+        Vector3 center = transform.position + Vector3.right * (character.Facing * data.reach * 0.5f);
+        Vector3 halfSize = new Vector3(data.reach * 0.5f, 1f, 0.5f);
+
+        foreach (Collider col in Physics.OverlapBox(center, halfSize, Quaternion.identity, targetLayers))
+        {
+            if (!col.TryGetComponent(out Health target) || target.gameObject == gameObject) continue;
+
+            // same lane check
+            if (Mathf.Abs(target.transform.position.y - transform.position.y) > data.depthTolerance) continue;
+
+            if (alreadyHit.Add(target)) target.TakeHit(data.damage, data.hitStun);
         }
     }
-    public void OpenComboWindow() => canChainAttack = true;
-    public void CloseComboWindow() => canChainAttack = false;
-}
-
-[System.Serializable]
-public class SpecialCombo
-{
-    public string comboName;
-    public AttackType[] attackSequence;
-    public string animationTrigger;
-}
-public enum AttackType
-{
-    None,
-    Soft,
-    Hard
+    private void Cancel()
+    {
+        if (attackCoroutine != null) StopCoroutine(attackCoroutine);
+        attackCoroutine = null;
+        buffered = AttackType.None;
+        attackHistory.Clear();
+    }
 }
