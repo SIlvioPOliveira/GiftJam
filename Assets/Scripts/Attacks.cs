@@ -107,7 +107,7 @@ public class Attacks : MonoBehaviour
         return null;
     }
 
-    private IEnumerator Perfomer(AttackData data)
+    private IEnumerator Perform(AttackData data)
     {
         // play animation
         if (anim && !string.IsNullOrEmpty(data.animationTrigger))
