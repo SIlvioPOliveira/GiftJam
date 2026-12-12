@@ -4,7 +4,6 @@ public enum CharacterState { Free, Attacking, HitStun, Dead }
 
 public class Character : MonoBehaviour
 {
-    // character general manager
     public CharacterState State { get; private set; } = CharacterState.Free;
     public int Facing { get; private set; } = 1;
     public event Action Interrupted;
@@ -12,7 +11,7 @@ public class Character : MonoBehaviour
     private SpriteRenderer sprite;
     private float stunTimer;
 
-    private void Awake() => GetComponent<SpriteRenderer>();
+    private void Awake() => sprite = GetComponent<SpriteRenderer>();
 
     private void Update()
     {

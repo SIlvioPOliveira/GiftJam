@@ -1,8 +1,6 @@
-using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public enum AttackType { None, Soft, Hard }
 [System.Serializable]
@@ -28,7 +26,6 @@ public class Attacks : MonoBehaviour
 {
     private Character character;
     private Animator anim;
-    private InputAction softAttackAction, hardAttackAction;
     private AttackType buffered = AttackType.None;
     private float bufferTimer, comboTimer;
     private Coroutine attackCoroutine;
@@ -46,16 +43,11 @@ public class Attacks : MonoBehaviour
     {
         anim = GetComponent<Animator>();
         character = GetComponent<Character>();
-        softAttackAction = InputSystem.actions.FindAction("SoftAttack");
-        hardAttackAction = InputSystem.actions.FindAction("HardAttack");
     }
     private void OnEnable() => character.Interrupted += Cancel;
     private void OnDisable() => character.Interrupted -= Cancel;
     private void Update()
     {
-        if (softAttackAction.triggered) Buffer(AttackType.Soft);
-        if (hardAttackAction.triggered) Buffer(AttackType.Hard);
-
         // tick down timer to make a valid combo
         if (attackCoroutine == null && comboTimer > 0f)
         {
@@ -75,10 +67,18 @@ public class Attacks : MonoBehaviour
         else if ((bufferTimer -= Time.deltaTime) <= 0f) buffered = AttackType.None;
     }
 
+    public void RequestAttack(AttackType type) => Buffer(type);
     private void Buffer(AttackType type)
     {
         buffered = type;
         bufferTimer = inputBufferDuration;
+    }
+
+    public bool TryAttack(AttackType type)
+    {
+        if (!character.CanAttack()) return false;
+        Execute(type);
+        return true;
     }
     private void Execute(AttackType type)
     {
