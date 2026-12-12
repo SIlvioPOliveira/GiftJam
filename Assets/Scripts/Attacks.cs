@@ -39,7 +39,7 @@ public class Attacks : MonoBehaviour
     [SerializeField] private AttackData hardAttack;
     [SerializeField] private List<SpecialCombo> specialCombos;
 
-    private void Start()
+    private void Awake()
     {
         anim = GetComponent<Animator>();
         character = GetComponent<Character>();
@@ -110,8 +110,8 @@ public class Attacks : MonoBehaviour
     private IEnumerator Perform(AttackData data)
     {
         // play animation
-        if (anim && !string.IsNullOrEmpty(data.animationTrigger))
-            anim.SetTrigger(data.animationTrigger);
+        if (anim && !string.IsNullOrEmpty(data.animationTrigger)) anim.SetTrigger(data.animationTrigger);
+        Debug.Log($"Performing attack: {data.animationTrigger}");
 
         yield return new WaitForSeconds(data.startup);
 

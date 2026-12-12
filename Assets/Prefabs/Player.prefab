@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 4441976995898454845}
   - component: {fileID: 2976571179751125601}
   - component: {fileID: 7122605238696202195}
+  - component: {fileID: 7291567975191003702}
+  - component: {fileID: 6181937657986905711}
   - component: {fileID: 6532147719559023851}
   - component: {fileID: 6544457604769215834}
   - component: {fileID: 1718159186979594345}
@@ -140,10 +142,34 @@ CharacterController:
   m_Height: 0.1
   m_Radius: 0.25
   m_SlopeLimit: 45
-  m_StepOffset: 0.3
+  m_StepOffset: 0
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.25, z: 0}
+--- !u!114 &7291567975191003702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775852492054263725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb9f307aac2c08489fe61a33d8c5018, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBrain
+--- !u!114 &6181937657986905711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775852492054263725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3170b73410835e46bacaf9779f8d8ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YSort
 --- !u!114 &6532147719559023851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156,8 +182,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73e25f436ae68394db583127396fade2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character
-  Move: 1
-  Attacking: 0
 --- !u!114 &6544457604769215834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,10 +222,48 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Attacks
   inputBufferDuration: 0.3
+  ComboResetTime: 0.6
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  softAttack:
+    animationTrigger: SoftAttack
+    damage: 1
+    startup: 0.1
+    active: 0.1
+    recovery: 0.2
+    hitStun: 0.35
+    reach: 1
+    depthTolerance: 0.3
+  hardAttack:
+    animationTrigger: HardAttack
+    damage: 1
+    startup: 0.1
+    active: 0.1
+    recovery: 0.2
+    hitStun: 0.35
+    reach: 1
+    depthTolerance: 0.3
   specialCombos:
   - comboName: Jabber
     attackSequence: 010000000100000001000000
-    animationTrigger: jabber
-  - comboName: heavy
+    attack:
+      animationTrigger: Jabber
+      damage: 1
+      startup: 0.1
+      active: 0.1
+      recovery: 0.2
+      hitStun: 0.35
+      reach: 1
+      depthTolerance: 0.3
+  - comboName: Heavy
     attackSequence: 010000000200000002000000
-    animationTrigger: heavy
+    attack:
+      animationTrigger: Heavy
+      damage: 1
+      startup: 0.1
+      active: 0.1
+      recovery: 0.2
+      hitStun: 0.35
+      reach: 1
+      depthTolerance: 0.3
