@@ -30,7 +30,13 @@ public class MenuButtonMotion : MonoBehaviour, IPointerEnterHandler, IPointerExi
         initialRotation = transform.localRotation;
         buttonImage = GetComponent<Image>();
         if (buttonImage != null) initialColor = buttonImage.color;
-        individualSwaySpeed = swaySpeed * (1f + 0.25f * transform.GetSiblingIndex());
+        int buttonIndex = 1;
+        if (transform.parent != null)
+        {
+            for (int i = 0; i < transform.GetSiblingIndex(); i++)
+                if (transform.parent.GetChild(i).GetComponent<MenuButtonMotion>() != null) buttonIndex++;
+        }
+        individualSwaySpeed = swaySpeed * (1f + 0.25f * buttonIndex);
         hoverClip = Resources.Load<AudioClip>("Audio/MenuHover");
         hoverAudio = gameObject.AddComponent<AudioSource>();
         hoverAudio.playOnAwake = false;
