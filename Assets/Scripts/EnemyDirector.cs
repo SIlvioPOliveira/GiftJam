@@ -18,6 +18,7 @@ public class EnemyDirector : MonoBehaviour
 
     public Character Player => player;
     public bool HasTarget => player != null && player.State != CharacterState.Dead;
+    public bool HoldTurns { get; set; }
 
     private void Awake() => Instance = this;
     public void Register(EnemyAI enemy) => enemies.Add(enemy);
@@ -32,6 +33,8 @@ public class EnemyDirector : MonoBehaviour
     }
     private void GrantTurn()
     {
+        if (HoldTurns) return;
+
         if (Time.time < nextTurnTime || enemies.Count(e => e.HasTurn) >= maxAttackers) return;
 
         // whoever has waited longest goes next

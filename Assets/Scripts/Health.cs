@@ -3,8 +3,15 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    [SerializeField] private bool superArmor;
     private Character character;
+    private int maxHp;
     public int hp;
+    public float Percent => (float)hp/maxHp;
+    private void Awake()
+    {
+        
+    }
     private void Start() => character = GetComponent<Character>();
     public void TakeHit(int damage, float hitStun)
     {
@@ -13,7 +20,7 @@ public class Health : MonoBehaviour
 
         if (hp > 0)
         {
-            character.Stun(hitStun);
+            if (!superArmor) character.Stun(hitStun);
             return;
         }
 
