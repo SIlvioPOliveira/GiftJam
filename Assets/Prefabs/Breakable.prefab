@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4927256170372277043}
   - component: {fileID: 2120659646784805555}
   - component: {fileID: 4988379769352394455}
+  - component: {fileID: 4215411122442933068}
   m_Layer: 0
   m_Name: Breakable
   m_TagString: Untagged
@@ -113,3 +114,15 @@ MonoBehaviour:
   fragmentGravity: 0.3
   fragmentLifetime: 1.2
   fadeDuration: 0.67
+--- !u!114 &4215411122442933068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3690373539142868815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3170b73410835e46bacaf9779f8d8ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YSort

@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 8577636192731621704}
   - component: {fileID: 7979374392472742338}
   - component: {fileID: 8758120249341982374}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: EnemyBase
   m_TagString: Untagged
   m_Icon: {fileID: -1412012063857583412, guid: 0000000000000000d000000000000000, type: 0}
@@ -50,7 +50,7 @@ Animator:
   m_GameObject: {fileID: 216904559959323110}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 2cdc92d830e35b949b2e034b0c75b3a5, type: 2}
+  m_Controller: {fileID: 0}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -182,6 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adb7fc70ec0ae6847b7ce51abd791402, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+  superArmor: 0
   hp: 5
 --- !u!114 &8577636192731621704
 MonoBehaviour:
@@ -197,6 +198,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   XSpeed: 4
   YSpeed: 2
+  player:
+    serializedVersion: 2
+    m_Bits: 64
+  enemies:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!114 &7979374392472742338
 MonoBehaviour:
   m_ObjectHideFlags: 0

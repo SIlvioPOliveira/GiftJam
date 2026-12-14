@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 5895451703165664307}
   - component: {fileID: 2078607677074061854}
   - component: {fileID: 878583521904277023}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PapaiNoel
   m_TagString: Untagged
   m_Icon: {fileID: -1412012063857583412, guid: 0000000000000000d000000000000000, type: 0}
@@ -198,6 +198,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   XSpeed: 4
   YSpeed: 2
+  player:
+    serializedVersion: 2
+    m_Bits: 64
+  enemies:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!114 &2078607677074061854
 MonoBehaviour:
   m_ObjectHideFlags: 0

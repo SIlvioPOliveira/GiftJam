@@ -13,6 +13,11 @@ public class Movement : MonoBehaviour
     {
         character = GetComponent<Character>();
         controller = GetComponent<CharacterController>();
+
+        // disable collisions between Player and Enemy layers
+        int playerLayer = LayerMask.NameToLayer("Player");
+        int enemyLayer = LayerMask.NameToLayer("Enemy");
+        Physics.IgnoreLayerCollision(playerLayer, enemyLayer, true);
     }
     public void Move(Vector2 input)
     {
