@@ -10,9 +10,9 @@ public class Health : MonoBehaviour
     public float Percent => (float)hp/maxHp;
     private void Awake()
     {
-        
+        character = GetComponent<Character>();
+        maxHp = hp;
     }
-    private void Start() => character = GetComponent<Character>();
     public void TakeHit(int damage, float hitStun)
     {
         if (hp <= 0) return;
