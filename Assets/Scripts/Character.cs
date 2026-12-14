@@ -6,6 +6,7 @@ public class Character : MonoBehaviour
 {
     public CharacterState State { get; private set; } = CharacterState.Free;
     public int Facing { get; private set; } = 1;
+    public bool inverted = false;
     public event Action Interrupted;
 
     private SpriteRenderer sprite;
@@ -25,8 +26,17 @@ public class Character : MonoBehaviour
     public void Face(float x)
     {
         if (x == 0f) return;
-        Facing = x > 0f ? 1 : -1;
-        sprite.flipX = Facing < 0; //default facing right, flip if facing left
+
+        if (!inverted) // facing left
+        {
+            Facing = x > 0f ? 1 : -1;
+            sprite.flipX = Facing > 0;
+        }
+        else // facing right
+        {
+            Facing = x > 0f ? 1 : -1;
+            sprite.flipX = Facing < 0;
+        }
     }
     public void StartAttack() => State = CharacterState.Attacking;
     public void EndAttack()
@@ -43,5 +53,8 @@ public class Character : MonoBehaviour
     {
         Interrupted?.Invoke();
         State = CharacterState.Dead;
+
+        BreakableSprite bs = GetComponent<BreakableSprite>();
+        StartCoroutine(bs.Explode());
     }
 }

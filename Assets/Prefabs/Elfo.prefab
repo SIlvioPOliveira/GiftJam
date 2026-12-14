@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Elfo
       objectReference: {fileID: 0}
+    - target: {fileID: 270595804602601196, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: inverted
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1022292152338319064, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
       propertyPath: m_Sprite
       value: 

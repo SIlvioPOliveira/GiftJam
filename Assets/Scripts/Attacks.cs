@@ -12,7 +12,8 @@ public class AttackData
     public float active = 0.1f;
     public float recovery = 0.2f;
     public float hitStun = 0.35f;
-    public float reach = 1f;
+    public Vector2 boxOffset = new (0.5f, 1f);
+    public Vector2 boxSize = new (1f, 1f);
     public float depthTolerance = 0.3f;
 }
 [System.Serializable]
@@ -30,6 +31,8 @@ public class Attacks : MonoBehaviour
     private float bufferTimer, comboTimer;
     private Coroutine attackCoroutine;
     private readonly List<AttackType> attackHistory = new();
+    private AttackData activeData;
+    private Vector3 BoxCenter(AttackData data, int facing) => transform.position + new Vector3(data.boxOffset.x * facing, data.boxOffset.y, 0f);
 
     [Header("Input")]
     [SerializeField] private float inputBufferDuration = 0.3f;
@@ -130,16 +133,12 @@ public class Attacks : MonoBehaviour
     }
     private void CheckHits(AttackData data, HashSet<Health> alreadyHit)
     {
-        Vector3 center = transform.position + Vector3.right * (character.Facing * data.reach * 0.5f);
-        Vector3 halfSize = new Vector3(data.reach * 0.5f, 1f, 0.5f);
+        Vector3 halfSize = new(data.boxSize.x * 0.5f, data.boxSize.y * 0.5f, 0.5f);
 
-        foreach (Collider col in Physics.OverlapBox(center, halfSize, Quaternion.identity, targetLayers))
+        foreach (Collider col in Physics.OverlapBox(BoxCenter(data, character.Facing), halfSize, Quaternion.identity, targetLayers))
         {
             if (!col.TryGetComponent(out Health target) || target.gameObject == gameObject) continue;
-
-            // same lane check
             if (Mathf.Abs(target.transform.position.y - transform.position.y) > data.depthTolerance) continue;
-
             if (alreadyHit.Add(target)) target.TakeHit(data.damage, data.hitStun);
         }
     }
@@ -149,5 +148,18 @@ public class Attacks : MonoBehaviour
         attackCoroutine = null;
         buffered = AttackType.None;
         attackHistory.Clear();
+    }
+    private void OnDrawGizmos()
+    {
+        if (activeData == null) return;
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(BoxCenter(activeData, character.Facing), activeData.boxSize);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (softAttack == null) return;
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireCube(BoxCenter(softAttack, 1), softAttack.boxSize);
     }
 }

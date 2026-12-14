@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 6544457604769215834}
   - component: {fileID: 1718159186979594345}
   - component: {fileID: 8949473296701595985}
+  - component: {fileID: -4905680912933705213}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -182,6 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73e25f436ae68394db583127396fade2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character
+  inverted: 1
 --- !u!114 &6544457604769215834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,6 +198,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   superArmor: 0
   hp: 5
+  flashShader: {fileID: 4800000, guid: 105e4bf713b6954448bf3e42d6abcc15, type: 3}
 --- !u!114 &1718159186979594345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,12 +213,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   XSpeed: 3
   YSpeed: 1.5
-  player:
-    serializedVersion: 2
-    m_Bits: 64
-  enemies:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!114 &8949473296701595985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,7 +229,7 @@ MonoBehaviour:
   ComboResetTime: 0.6
   targetLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   softAttack:
     animationTrigger: SoftAttack
     damage: 1
@@ -240,7 +237,8 @@ MonoBehaviour:
     active: 0.1
     recovery: 0.2
     hitStun: 0.35
-    reach: 1
+    boxOffset: {x: 0.5, y: 0.2}
+    boxSize: {x: 0.7, y: 0.5}
     depthTolerance: 0.3
   hardAttack:
     animationTrigger: HardAttack
@@ -249,7 +247,8 @@ MonoBehaviour:
     active: 0.1
     recovery: 0.2
     hitStun: 0.35
-    reach: 1
+    boxOffset: {x: 0.5, y: 0.2}
+    boxSize: {x: 0.7, y: 0.5}
     depthTolerance: 0.3
   specialCombos:
   - comboName: Jabber
@@ -261,7 +260,8 @@ MonoBehaviour:
       active: 0.1
       recovery: 0.2
       hitStun: 0.35
-      reach: 1
+      boxOffset: {x: 0.5, y: 1}
+      boxSize: {x: 1, y: 1}
       depthTolerance: 0.3
   - comboName: Heavy
     attackSequence: 010000000200000002000000
@@ -272,5 +272,27 @@ MonoBehaviour:
       active: 0.1
       recovery: 0.2
       hitStun: 0.35
-      reach: 1
+      boxOffset: {x: 0.5, y: 1}
+      boxSize: {x: 1, y: 1}
       depthTolerance: 0.3
+--- !u!114 &-4905680912933705213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775852492054263725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02d8a30864ab98a4688e2e06af65e178, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BreakableSprite
+  hitsToBreak: 1
+  flashDuration: 0.12
+  flashShader: {fileID: 4800000, guid: 105e4bf713b6954448bf3e42d6abcc15, type: 3}
+  columns: 1
+  rows: 1
+  fragmentForce: 2.5
+  fragmentGravity: 0.7
+  fragmentLifetime: 2.5
+  fadeDuration: 0.7

@@ -48,7 +48,7 @@ public class BreakableSprite : MonoBehaviour
         if (breaking) StartCoroutine(Explode());
     }
 
-    private IEnumerator Explode()
+    public IEnumerator Explode()
     {
         Sprite source = spriteRenderer.sprite;
         Rect sourceRect = source.rect;
