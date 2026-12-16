@@ -236,7 +236,7 @@ MonoBehaviour:
     startup: 0.1
     active: 0.1
     recovery: 0.2
-    hitStun: 0.35
+    hitStun: 0.2
     boxOffset: {x: 0.5, y: 0.2}
     boxSize: {x: 0.7, y: 0.5}
     depthTolerance: 0.3
@@ -246,7 +246,7 @@ MonoBehaviour:
     startup: 0.1
     active: 0.1
     recovery: 0.2
-    hitStun: 0.35
+    hitStun: 0.25
     boxOffset: {x: 0.5, y: 0.2}
     boxSize: {x: 0.7, y: 0.5}
     depthTolerance: 0.3
