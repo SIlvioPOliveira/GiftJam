@@ -124,6 +124,13 @@ public class Attacks : MonoBehaviour
             CheckHits(data, alreadyHit);
             yield return null;
         }
+        
+        var alreadyHitObj = new HashSet<ObjectHealth>();
+        for (float t = 0f; t < data.active; t += Time.deltaTime)
+        {
+            CheckHitsObjects(data, alreadyHitObj);
+            yield return null;
+        }
 
         yield return new WaitForSeconds(data.recovery);
 
@@ -140,6 +147,17 @@ public class Attacks : MonoBehaviour
             if (!col.TryGetComponent(out Health target) || target.gameObject == gameObject) continue;
             if (Mathf.Abs(target.transform.position.y - transform.position.y) > data.depthTolerance) continue;
             if (alreadyHit.Add(target)) target.TakeHit(data.damage, data.hitStun);
+        }
+    }
+    private void CheckHitsObjects(AttackData data, HashSet<ObjectHealth> alreadyHit)
+    {
+        Vector3 halfSize = new(data.boxSize.x * 0.5f, data.boxSize.y * 0.5f, 0.5f);
+
+        foreach (Collider col in Physics.OverlapBox(BoxCenter(data, character.Facing), halfSize, Quaternion.identity, targetLayers))
+        {
+            if (!col.TryGetComponent(out ObjectHealth target) || target.gameObject == gameObject) continue;
+            if (Mathf.Abs(target.transform.position.y - transform.position.y) > data.depthTolerance) continue;
+            if (alreadyHit.Add(target)) target.TakeHit(data.damage);
         }
     }
     private void Cancel()
