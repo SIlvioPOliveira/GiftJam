@@ -11,15 +11,24 @@ public class Character : MonoBehaviour
 
     private SpriteRenderer sprite;
     private float stunTimer;
+    private Animator anim;
 
-    private void Awake() => sprite = GetComponent<SpriteRenderer>();
+    private void Awake()
+    {
+        anim = GetComponent<Animator>();
+        sprite = GetComponent<SpriteRenderer>();
+    }
 
     private void Update()
     {
         // hitstun
         if (State != CharacterState.HitStun) return;
         stunTimer -= Time.deltaTime;
-        if (stunTimer <= 0) State = CharacterState.Free;
+        if (stunTimer <= 0)
+        {
+            anim.SetBool("Stun", false);
+            State = CharacterState.Free;
+        }
     }
     public bool CanMove() => State == CharacterState.Free;
     public bool CanAttack() => State == CharacterState.Free;
@@ -48,12 +57,22 @@ public class Character : MonoBehaviour
         Interrupted?.Invoke();
         State = CharacterState.HitStun;
         stunTimer = duration;
+        anim.SetBool("Stun", true);
     }
     public void Kill()
     {
         Interrupted?.Invoke();
         State = CharacterState.Dead;
 
+        // call death animation
+        // slight delay to Explode call so the sprite can update properly
+        anim.SetBool("Dead", true);
+
+        Invoke("Explode", .2f);
+    }
+
+    private void Explode()
+    {
         BreakableSprite bs = GetComponent<BreakableSprite>();
         StartCoroutine(bs.Explode());
     }

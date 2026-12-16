@@ -65,7 +65,7 @@ public class BreakableSprite : MonoBehaviour
                 float top = sourceRect.height * (y + 1) / rows;
                 var rect = new Rect(sourceRect.x + left, sourceRect.y + bottom, right - left, top - bottom);
                 var fragmentSprite = Sprite.Create(source.texture, rect, new Vector2(0.5f, 0.5f), source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
-                var piece = new GameObject("Fragmento Claus");
+                var piece = new GameObject("Fragmento");
                 piece.transform.SetParent(transform.parent, false);
                 Vector2 offset = new Vector2((left + right) * 0.5f - source.pivot.x, (bottom + top) * 0.5f - source.pivot.y) / source.pixelsPerUnit;
                 piece.transform.position = transform.TransformPoint(offset);
