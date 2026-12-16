@@ -153,7 +153,7 @@ public class Attacks : MonoBehaviour
     {
         Vector3 halfSize = new(data.boxSize.x * 0.5f, data.boxSize.y * 0.5f, 0.5f);
 
-        foreach (Collider col in Physics.OverlapBox(BoxCenter(data, character.Facing), halfSize, Quaternion.identity, targetLayers))
+        foreach (Collider2D col in Physics.OverlapBox(BoxCenter(data, character.Facing), halfSize, Quaternion.identity, targetLayers))
         {
             if (!col.TryGetComponent(out ObjectHealth target) || target.gameObject == gameObject) continue;
             if (Mathf.Abs(target.transform.position.y - transform.position.y) > data.depthTolerance) continue;
