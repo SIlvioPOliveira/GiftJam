@@ -114,23 +114,15 @@ public class Attacks : MonoBehaviour
     {
         // play animation
         if (anim && !string.IsNullOrEmpty(data.animationTrigger)) anim.SetTrigger(data.animationTrigger);
-        Debug.Log($"Performing attack: {data.animationTrigger}");
 
         yield return new WaitForSeconds(data.startup);
 
-        var alreadyHit = new HashSet<Health>();
+        var alreadyHit = new HashSet<GameObject>();
         for (float t = 0f; t < data.active; t += Time.deltaTime)
         {
             CheckHits(data, alreadyHit);
             yield return null;
         }
-        
-        //var alreadyHitObj = new HashSet<ObjectHealth>();
-        //for (float t = 0f; t < data.active; t += Time.deltaTime)
-        //{
-        //    CheckHitsObjects(data, alreadyHitObj);
-        //    yield return null;
-        //}
 
         yield return new WaitForSeconds(data.recovery);
 
@@ -138,28 +130,19 @@ public class Attacks : MonoBehaviour
         comboTimer = ComboResetTime;
         character.EndAttack();
     }
-    private void CheckHits(AttackData data, HashSet<Health> alreadyHit)
+    private void CheckHits(AttackData data, HashSet<GameObject> alreadyHit)
     {
         Vector3 halfSize = new(data.boxSize.x * 0.5f, data.boxSize.y * 0.5f, 0.5f);
 
         foreach (Collider col in Physics.OverlapBox(BoxCenter(data, character.Facing), halfSize, Quaternion.identity, targetLayers))
         {
-            if (!col.TryGetComponent(out Health target) || target.gameObject == gameObject) continue;
-            if (Mathf.Abs(target.transform.position.y - transform.position.y) > data.depthTolerance) continue;
-            if (alreadyHit.Add(target)) target.TakeHit(data.damage, data.hitStun);
+            GameObject go = col.gameObject;
+            if (go == gameObject) continue;
+            if (Mathf.Abs(go.transform.position.y - transform.position.y) > data.depthTolerance) continue;
+            if (col.TryGetComponent(out Health target)) { if (alreadyHit.Add(go)) target.TakeHit(data.damage, data.hitStun); }
+            else if (col.TryGetComponent(out ObjectHealth obj)) { if (alreadyHit.Add(go)) obj.TakeHit(data.damage); }
         }
     }
-    //private void CheckHitsObjects(AttackData data, HashSet<ObjectHealth> alreadyHit)
-    //{
-    //    Vector3 halfSize = new(data.boxSize.x * 0.5f, data.boxSize.y * 0.5f, 0.5f);
-
-    //    foreach (Collider2D col in Physics.OverlapBox(BoxCenter(data, character.Facing), halfSize, Quaternion.identity, targetLayers))
-    //    {
-    //        if (!col.TryGetComponent(out ObjectHealth target) || target.gameObject == gameObject) continue;
-    //        if (Mathf.Abs(target.transform.position.y - transform.position.y) > data.depthTolerance) continue;
-    //        if (alreadyHit.Add(target)) target.TakeHit(data.damage);
-    //    }
-    //}
     private void Cancel()
     {
         if (attackCoroutine != null) StopCoroutine(attackCoroutine);

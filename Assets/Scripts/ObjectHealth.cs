@@ -21,8 +21,9 @@ public class ObjectHealth : MonoBehaviour
             return;
         }
 
-        // if hp <= 0, object explodes
+        // if hp <= 0, disable collider and object explodes
+        // KA-BOOM
+        GetComponent<Collider>().enabled = false;
         StartCoroutine(bs.Explode());
-        Destroy(gameObject, 2.5f);
     }
 }
