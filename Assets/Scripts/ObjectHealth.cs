@@ -5,6 +5,11 @@ public class ObjectHealth : MonoBehaviour
     public int hp;
     private BreakableSprite bs;
     private void Start() => bs.hitsToBreak = hp;
+
+    private void Awake()
+    {
+        bs = GetComponent<BreakableSprite>();
+    }
     public void TakeHit(int damage)
     {
         if (hp <= 0) return;
