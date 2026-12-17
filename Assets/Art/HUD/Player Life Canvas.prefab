@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2225993465729548883}
   - component: {fileID: 2334247377146653744}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: Player Life Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
