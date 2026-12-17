@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: a5ac9667eee536c4ea92e63b2ab3351a
+guid: b874004792b05a94baa3f07d6cd4555b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6429090247462041462
-    second: lareira_0
-  - first:
-      213: 5287640952712970478
-    second: lareira_1
+      213: -6454269421913631107
+    second: Esteirat_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,11 +48,11 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  spriteBorder: {x: 11, y: 0, z: 8, w: 0}
+  spriteBorder: {x: 67, y: 0, z: 67, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -75,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -99,30 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: lareira_0
+      name: Esteirat_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 58
-        height: 63
+        width: 194
+        height: 68
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -131,30 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a88c8139b7847c6a0800000000000000
-      internalID: -6429090247462041462
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: lareira_1
-      rect:
-        serializedVersion: 2
-        x: 18
-        y: 62
-        width: 18
-        height: 7
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ee0c34e6e69716940800000000000000
-      internalID: 5287640952712970478
+      spriteID: d761c2e2824dd66a0800000000000000
+      internalID: -6454269421913631107
       vertices: []
       indices: 
       edges: []
@@ -173,8 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      lareira_0: -6429090247462041462
-      lareira_1: 5287640952712970478
+      Esteirat_0: -6454269421913631107
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
