@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a48e650fa97f33e4683976623c2f95f0
+guid: b874004792b05a94baa3f07d6cd4555b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 9005876994102210168
-    second: Tapete_0
+      213: -6454269421913631107
+    second: Esteirat_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +52,7 @@ TextureImporter:
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  spriteBorder: {x: 31, y: 0, z: 32, w: 0}
+  spriteBorder: {x: 67, y: 0, z: 67, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -72,7 +72,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 64
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Tapete_0
+      name: Esteirat_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 194
+        height: 68
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 87e2354396d4bfc70800000000000000
-      internalID: 9005876994102210168
+      spriteID: d761c2e2824dd66a0800000000000000
+      internalID: -6454269421913631107
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Tapete_0: 9005876994102210168
+      Esteirat_0: -6454269421913631107
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
