@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class BreakableSprite : MonoBehaviour
 {
-    [SerializeField, Min(1)] public int hitsToBreak = 5;
+    [Min(1)] public int hitsToBreak = 5;
     [SerializeField, Min(0.01f)] private float flashDuration = 0.12f;
     [SerializeField] private Shader flashShader;
     [SerializeField, Range(1, 12)] private int columns = 6;
