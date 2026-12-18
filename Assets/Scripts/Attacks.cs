@@ -42,10 +42,20 @@ public class Attacks : MonoBehaviour
     [SerializeField] private AttackData hardAttack;
     [SerializeField] private List<SpecialCombo> specialCombos;
 
+    [Header("Audio")]
+    [SerializeField] private SimpleSFXEvent _softAttackSound;
+    [SerializeField] private SimpleSFXEvent _hardAttackSound;
+    [SerializeField] private SimpleSFXEvent _missAttackSound;
+    private ISoundControl _soundControl;
+
     private void Awake()
     {
         anim = GetComponent<Animator>();
         character = GetComponent<Character>();
+    }
+    public void Initialize(ISoundControl soundControl)
+    {
+        _soundControl = soundControl;
     }
     private void OnEnable() => character.Interrupted += Cancel;
     private void OnDisable() => character.Interrupted -= Cancel;
@@ -112,6 +122,7 @@ public class Attacks : MonoBehaviour
 
     private IEnumerator Perform(AttackData data)
     {
+        AttackType attackType = buffered;
         // play animation
         if (anim && !string.IsNullOrEmpty(data.animationTrigger)) anim.SetTrigger(data.animationTrigger);
 
@@ -123,6 +134,8 @@ public class Attacks : MonoBehaviour
             CheckHits(data, alreadyHit);
             yield return null;
         }
+
+        PlayAttackAudio(attackType, alreadyHit.Count > 0);
 
         yield return new WaitForSeconds(data.recovery);
 
@@ -154,7 +167,7 @@ public class Attacks : MonoBehaviour
     {
         if (activeData == null) return;
         Gizmos.color = Color.red;
-        Gizmos.DrawWireCube(BoxCenter(activeData, character.Facing), activeData.boxSize);
+        //Gizmos.DrawWireCube(BoxCenter(activeData, character.Facing), activeData.boxSize);
     }
 
     private void OnDrawGizmosSelected()
@@ -162,5 +175,25 @@ public class Attacks : MonoBehaviour
         if (softAttack == null) return;
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireCube(BoxCenter(softAttack, 1), softAttack.boxSize);
+    }
+
+    private void PlayAttackAudio(AttackType type, bool hitSomething = true)
+    {
+
+        if (!hitSomething)
+        {
+            _soundControl.PlaySFX(_missAttackSound);
+            return;
+        }
+
+        switch (type)
+        {
+            case AttackType.Hard:
+                _soundControl.PlaySFX(_hardAttackSound);
+                break;
+            default:
+                _soundControl.PlaySFX(_softAttackSound);
+                break;
+        }
     }
 }

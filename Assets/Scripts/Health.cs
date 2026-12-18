@@ -1,9 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Net.NetworkInformation;
 using UnityEngine;
-using UnityEngine.UIElements;
-using static UnityEngine.Rendering.DebugUI.Table;
 
 public class Health : MonoBehaviour
 {
@@ -17,7 +13,10 @@ public class Health : MonoBehaviour
     private Material flashMaterial;
     private Coroutine flashRoutine;
     private float flashDuration = 0.08f;
+    private ISoundControl _soundControl;
     [SerializeField] private Shader flashShader;
+    [SerializeField] private SimpleSFXEvent _hitSound;
+    [SerializeField] private SimpleSFXEvent _deathSound;
 
     public float Percent => (float)hp/maxHp;
     private void Awake()
@@ -29,6 +28,10 @@ public class Health : MonoBehaviour
         character = GetComponent<Character>();
         maxHp = hp;
     }
+    public void Initialize(ISoundControl soundControl)
+    {
+        _soundControl = soundControl;
+    }
     public void TakeHit(int damage, float hitStun)
     {
         if (hp <= 0) return;
@@ -36,6 +39,7 @@ public class Health : MonoBehaviour
 
         if (hp > 0)
         {
+            _soundControl.PlaySFX(_hitSound);
             if (!superArmor) character.Stun(hitStun);
             if (flashRoutine != null) StopCoroutine(flashRoutine);
             flashRoutine = StartCoroutine(Flash());
@@ -43,6 +47,7 @@ public class Health : MonoBehaviour
         }
 
         // if hp <= 0, character dies
+        _soundControl.PlaySFX(_deathSound);
         character.Kill();
         GetComponent<CharacterController>().enabled = false;
         Destroy(gameObject, 2.5f);

@@ -13,7 +13,7 @@ public class BossPhase
     public int maxMinions = 2;
 }
 
-public class BossAI : MonoBehaviour
+public class BossAI : MonoBehaviour, ISoundControl
 {
     [SerializeField] private BossPhase[] phases;
     [SerializeField] private EnemyAI minionPrefab;
@@ -24,7 +24,7 @@ public class BossAI : MonoBehaviour
     [SerializeField] private float chargeDuration = 1f;
     [SerializeField] private float chargeSpeedMultiplier = 3f;
     [SerializeField] private int chargeDamage = 3;
-
+    [SerializeField] private SFXEventChannel _SFXChannel;
     private Character character;
     private Movement movement;
     private Attacks attacks;
@@ -142,5 +142,13 @@ public class BossAI : MonoBehaviour
             Vector3 position = transform.position + Vector3.right * (side * 2f);
             minions.Add(Instantiate(minionPrefab, position, Quaternion.identity));
         }
+    }
+    public void PlaySFX(SimpleSFXEvent SFX)
+    {
+        _SFXChannel.RaiseEvent(SFX);
+    }
+    public void StopSFX(SimpleSFXEvent SFX)
+    {
+        _SFXChannel.StopSound(SFX);
     }
 }

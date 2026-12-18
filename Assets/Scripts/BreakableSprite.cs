@@ -22,6 +22,8 @@ public class BreakableSprite : MonoBehaviour
     private int hits;
     private bool breaking;
 
+
+
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -50,6 +52,7 @@ public class BreakableSprite : MonoBehaviour
 
     public IEnumerator Explode()
     {
+
         Sprite source = spriteRenderer.sprite;
         Rect sourceRect = source.rect;
         var fragments = new List<SpriteRenderer>();

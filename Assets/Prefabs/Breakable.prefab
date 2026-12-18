@@ -129,6 +129,8 @@ MonoBehaviour:
   fragmentGravity: 0.3
   fragmentLifetime: 1.2
   fadeDuration: 0.67
+  _SFXChannel: {fileID: 11400000, guid: 28bd9859441ed334fbe93bbfaf0642de, type: 2}
+  _breakSound: {fileID: 0}
 --- !u!114 &4215411122442933068
 MonoBehaviour:
   m_ObjectHideFlags: 0

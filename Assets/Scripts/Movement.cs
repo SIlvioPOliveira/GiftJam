@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Movement : MonoBehaviour
 {
@@ -8,7 +7,9 @@ public class Movement : MonoBehaviour
 
     private Character character;
     private CharacterController controller;
-
+    private ISoundControl _soundControl;
+    [SerializeField] private SimpleSFXEvent _walkSound;
+    private bool _isWalking;
     private void Awake()
     {
         character = GetComponent<Character>();
@@ -24,5 +25,25 @@ public class Movement : MonoBehaviour
         if (!character.CanMove()) return;
         character.Face(input.x);
         controller.Move(Time.deltaTime * new Vector3(input.x * XSpeed, input.y * YSpeed, 0f));
+
+        ManageWalkSFX(input);
+    }
+
+    private void ManageWalkSFX(Vector2 input)
+    {
+        if (input != Vector2.zero && !_isWalking)
+        {
+            _soundControl.PlaySFX(_walkSound);
+            _isWalking = true;
+        }
+        else if (input == Vector2.zero)
+        {
+            _soundControl.StopSFX(_walkSound);
+            _isWalking = false;
+        }
+    } 
+    public void Initialize(ISoundControl soundControl)
+    {
+        _soundControl = soundControl;
     }
 }

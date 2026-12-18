@@ -36,6 +36,14 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: c230e3fee5bf7804dbc769e78ed34513, type: 2}
+    - target: {fileID: 6079385828604913352, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: _hitSound
+      value: 
+      objectReference: {fileID: 11400000, guid: 7958e6e5074a9304db4bbb94edccbf3b, type: 2}
+    - target: {fileID: 6079385828604913352, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: _deathSound
+      value: 
+      objectReference: {fileID: 11400000, guid: 610a64502e732d24e8b5ba7ad6dc7e25, type: 2}
     - target: {fileID: 6794157683503689878, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.646384
@@ -76,6 +84,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: _hardAttackSound
+      value: 
+      objectReference: {fileID: 11400000, guid: 81584e8e4df9c1140ab8ec44f449ad8d, type: 2}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: _missAttackSound
+      value: 
+      objectReference: {fileID: 11400000, guid: b2f370f7bbca8de4fb1ada8821b624d9, type: 2}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: _softAttackSound
+      value: 
+      objectReference: {fileID: 11400000, guid: 81584e8e4df9c1140ab8ec44f449ad8d, type: 2}
     - target: {fileID: 8577636192731621704, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
       propertyPath: XSpeed
       value: 2
@@ -84,10 +104,18 @@ PrefabInstance:
       propertyPath: YSpeed
       value: 0.75
       objectReference: {fileID: 0}
+    - target: {fileID: 8577636192731621704, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: _walkSound
+      value: 
+      objectReference: {fileID: 11400000, guid: 286a885c9a25df74c8634db5b658d32a, type: 2}
     - target: {fileID: 8758120249341982374, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
       propertyPath: maxHits
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 8758120249341982374, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: _SFXChannel
+      value: 
+      objectReference: {fileID: 11400000, guid: 28bd9859441ed334fbe93bbfaf0642de, type: 2}
     - target: {fileID: 8758120249341982374, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
       propertyPath: attackRange
       value: 0.5

@@ -4,6 +4,9 @@ public class ObjectHealth : MonoBehaviour
 {
     public int hp;
     private BreakableSprite bs;
+
+    [SerializeField] private SFXEventChannel _SFXChannel;
+    [SerializeField] private SimpleSFXEvent _breakSound;
     private void Start() 
     {
         bs = GetComponent<BreakableSprite>();
@@ -23,6 +26,7 @@ public class ObjectHealth : MonoBehaviour
 
         // if hp <= 0, disable collider and object explodes
         // KA-BOOM
+        _SFXChannel.RaiseEvent(_breakSound);
         GetComponent<Collider>().enabled = false;
         StartCoroutine(bs.Explode());
     }

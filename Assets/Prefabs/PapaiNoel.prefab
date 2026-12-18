@@ -171,6 +171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73e25f436ae68394db583127396fade2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character
+  inverted: 0
 --- !u!114 &5341106390535471820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,6 +187,8 @@ MonoBehaviour:
   superArmor: 0
   hp: 25
   flashShader: {fileID: 4800000, guid: 105e4bf713b6954448bf3e42d6abcc15, type: 3}
+  _hitSound: {fileID: 11400000, guid: c01927fff6183d449bcc95de386d3aeb, type: 2}
+  _deathSound: {fileID: 11400000, guid: c01927fff6183d449bcc95de386d3aeb, type: 2}
 --- !u!114 &5895451703165664307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200,6 +203,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   XSpeed: 4
   YSpeed: 2
+  _walkSound: {fileID: 11400000, guid: 5405f82f9c5f164478b975c9739dbfb0, type: 2}
 --- !u!114 &2078607677074061854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,6 +266,9 @@ MonoBehaviour:
       boxOffset: {x: 0.5, y: 1}
       boxSize: {x: 1, y: 1}
       depthTolerance: 0.3
+  _softAttackSound: {fileID: 0}
+  _hardAttackSound: {fileID: 0}
+  _missAttackSound: {fileID: 0}
 --- !u!114 &878583521904277023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,6 +300,7 @@ MonoBehaviour:
   chargeDuration: 1
   chargeSpeedMultiplier: 3
   chargeDamage: 3
+  _SFXChannel: {fileID: 0}
 --- !u!114 &-1441157547017394673
 MonoBehaviour:
   m_ObjectHideFlags: 0

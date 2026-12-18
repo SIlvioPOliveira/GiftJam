@@ -1,17 +1,19 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class EnemyAI : MonoBehaviour
+public class EnemyAI : MonoBehaviour, ISoundControl
 {
     [SerializeField] private float attackRange = 0.8f;
     [SerializeField] private float reactionDelay = 0.25f;
     [SerializeField] private float maxTurnDuration = 3f;
     [SerializeField] private int minHits = 1;
     [SerializeField] private int maxHits = 2;
+    [SerializeField] private SFXEventChannel _SFXChannel;
 
     private Character character;
     private Movement movement;
     private Attacks attacks;
+    private Health _health;
     private int hitsLeft;
     private float turnTimer, alignedTime;
 
@@ -24,7 +26,11 @@ public class EnemyAI : MonoBehaviour
     {
         character = GetComponent<Character>();
         movement = GetComponent<Movement>();
+        movement.Initialize(this);
         attacks = GetComponent<Attacks>();
+        attacks.Initialize(this);
+        _health = GetComponent<Health>();
+        _health.Initialize(this);
         WaitPoint = transform.position;
     }
     private void Start() => EnemyDirector.Instance.Register(this);
@@ -103,5 +109,14 @@ public class EnemyAI : MonoBehaviour
     private void FacePlayer()
     {
         character.Face(EnemyDirector.Instance.Player.transform.position.x - transform.position.x);
+    }
+
+    public void PlaySFX(SimpleSFXEvent SFX)
+    {
+        _SFXChannel.RaiseEvent(SFX);
+    }
+    public void StopSFX(SimpleSFXEvent SFX)
+    {
+        _SFXChannel.StopSound(SFX);
     }
 }
