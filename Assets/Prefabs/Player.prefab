@@ -237,9 +237,9 @@ MonoBehaviour:
   softAttack:
     animationTrigger: SoftAttack
     damage: 1
-    startup: 0.1
-    active: 0.1
-    recovery: 0.2
+    startup: 0.2
+    active: 0.3
+    recovery: 0.1
     hitStun: 0.2
     boxOffset: {x: 0.5, y: 0.2}
     boxSize: {x: 0.7, y: 0.5}
@@ -260,8 +260,8 @@ MonoBehaviour:
     attack:
       animationTrigger: Cuspe
       damage: 5
-      startup: 0.1
-      active: 0.2
+      startup: 0.2
+      active: 0.3
       recovery: 0.1
       hitStun: 0.35
       boxOffset: {x: 0.5, y: 1}
