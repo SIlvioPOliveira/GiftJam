@@ -108,6 +108,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectHealth
   hp: 4
+  _SFXChannel: {fileID: 11400000, guid: 28bd9859441ed334fbe93bbfaf0642de, type: 2}
+  _breakSound: {fileID: 11400000, guid: 789f88bd0e686a94eb24235658f0d16d, type: 2}
 --- !u!114 &4988379769352394455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129,8 +131,6 @@ MonoBehaviour:
   fragmentGravity: 0.3
   fragmentLifetime: 1.2
   fadeDuration: 0.67
-  _SFXChannel: {fileID: 11400000, guid: 28bd9859441ed334fbe93bbfaf0642de, type: 2}
-  _breakSound: {fileID: 0}
 --- !u!114 &4215411122442933068
 MonoBehaviour:
   m_ObjectHideFlags: 0
