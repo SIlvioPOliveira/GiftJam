@@ -96,6 +96,66 @@ PrefabInstance:
       propertyPath: _softAttackSound
       value: 
       objectReference: {fileID: 11400000, guid: 81584e8e4df9c1140ab8ec44f449ad8d, type: 2}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.active
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.damage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: softAttack.active
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.hitStun
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.startup
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: softAttack.hitStun
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: softAttack.startup
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.recovery
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: softAttack.recovery
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.boxSize.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.boxSize.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.boxOffset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.boxOffset.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.depthTolerance
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7979374392472742338, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
+      propertyPath: hardAttack.animationTrigger
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8577636192731621704, guid: 02813ddc716b3754399db2b63d33df18, type: 3}
       propertyPath: XSpeed
       value: 2
