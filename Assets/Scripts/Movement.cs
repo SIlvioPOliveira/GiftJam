@@ -10,8 +10,10 @@ public class Movement : MonoBehaviour
     private ISoundControl _soundControl;
     [SerializeField] private SimpleSFXEvent _walkSound;
     private bool _isWalking;
+    private Animator anim;
     private void Awake()
     {
+        anim = GetComponent<Animator>();
         character = GetComponent<Character>();
         controller = GetComponent<CharacterController>();
 
@@ -41,7 +43,9 @@ public class Movement : MonoBehaviour
             _soundControl.StopSFX(_walkSound);
             _isWalking = false;
         }
-    } 
+
+        anim.SetBool("Walk", _isWalking);
+    }
     public void Initialize(ISoundControl soundControl)
     {
         _soundControl = soundControl;
