@@ -7682,7 +7682,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -8999
+  m_SortingOrder: -9999
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 1055006670ff3a746b3f3c3a84d32e19, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9753,7 +9753,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 52.469364, y: 2.498817, z: -10}
+  m_LocalPosition: {x: -2.7330322, y: 1.8422807, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12279,6 +12279,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 22907469060708512, guid: 4b497d76389255744abd053692111f66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 123dc9bcd44f8ac49992a6a6941d9a59, type: 2}
     - target: {fileID: 971672507613654942, guid: 4b497d76389255744abd053692111f66, type: 3}
       propertyPath: m_Name
       value: Elfo (1)
@@ -12289,7 +12293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5780151428871941870, guid: 4b497d76389255744abd053692111f66, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.2087853
+      value: -2.56
       objectReference: {fileID: 0}
     - target: {fileID: 5780151428871941870, guid: 4b497d76389255744abd053692111f66, type: 3}
       propertyPath: m_LocalPosition.y
@@ -13988,6 +13992,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1022511889}
   - component: {fileID: 1022511888}
+  - component: {fileID: 1022511890}
   m_Layer: 0
   m_Name: Esteira (2)
   m_TagString: Untagged
@@ -14069,6 +14074,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1022511890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022511887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3170b73410835e46bacaf9779f8d8ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YSort
 --- !u!1 &1025210016
 GameObject:
   m_ObjectHideFlags: 0
