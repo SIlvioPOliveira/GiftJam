@@ -246,7 +246,7 @@ MonoBehaviour:
     depthTolerance: 0.3
   hardAttack:
     animationTrigger: HardAttack
-    damage: 1
+    damage: 2
     startup: 0.1
     active: 0.1
     recovery: 0.2
@@ -255,29 +255,17 @@ MonoBehaviour:
     boxSize: {x: 0.7, y: 0.5}
     depthTolerance: 0.3
   specialCombos:
-  - comboName: Jabber
-    attackSequence: 010000000100000001000000
+  - comboName: Cuspe
+    attackSequence: 010000000100000002000000
     attack:
-      animationTrigger: Jabber
-      damage: 1
+      animationTrigger: Cuspe
+      damage: 5
       startup: 0.1
-      active: 0.1
-      recovery: 0.2
+      active: 0.2
+      recovery: 0.1
       hitStun: 0.35
       boxOffset: {x: 0.5, y: 1}
-      boxSize: {x: 1, y: 1}
-      depthTolerance: 0.3
-  - comboName: Heavy
-    attackSequence: 010000000200000002000000
-    attack:
-      animationTrigger: Heavy
-      damage: 1
-      startup: 0.1
-      active: 0.1
-      recovery: 0.2
-      hitStun: 0.35
-      boxOffset: {x: 0.5, y: 1}
-      boxSize: {x: 1, y: 1}
+      boxSize: {x: 1.2, y: 1}
       depthTolerance: 0.3
   _softAttackSound: {fileID: 11400000, guid: 541418ca05b491645a1768be7f7a2ab8, type: 2}
   _hardAttackSound: {fileID: 11400000, guid: 6f7d950f8773fea4dbb8321e9acd98d0, type: 2}
